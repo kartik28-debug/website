@@ -26,26 +26,26 @@ export function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article className="luxury-card group flex flex-col overflow-hidden rounded-md">
+    <article className="luxury-card group flex flex-col overflow-hidden rounded-[2px]">
       <Link
         to={`/products/${product.slug}`}
-        className="relative aspect-square w-full overflow-hidden bg-[#140820]"
+        className="relative aspect-square w-full overflow-hidden bg-[#0C0414]"
       >
         <img
           src={product.image_url}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
-              'radial-gradient(circle at 50% 45%, rgba(240,217,154,0.12) 0%, transparent 70%)',
+              'radial-gradient(circle at 50% 45%, rgba(240,217,154,0.08) 0%, transparent 70%)',
           }}
         />
         <div className="absolute left-3.5 top-3.5">
-          <span className="inline-block rounded-sm border border-[#D4AF37]/30 bg-[#140820]/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-[#F0D99A] backdrop-blur-sm">
+          <span className="inline-block rounded-[2px] border border-[#D4AF37]/30 bg-[#0C0414]/88 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-[#F0D99A] backdrop-blur-sm">
             {product.category}
           </span>
         </div>

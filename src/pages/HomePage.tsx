@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { Product } from '@/types'
 import { api } from '@/lib/api'
 import { PageMeta } from '@/components/layout/PageMeta'
+import { SideOrnamentalFrame } from '@/components/home/SideOrnamentalFrame'
 import { HeroSection } from '@/components/home/HeroSection'
 import { BrandIntroSection } from '@/components/home/BrandIntroSection'
 import { FeaturedProductsSection } from '@/components/home/FeaturedProductsSection'
@@ -44,14 +45,34 @@ export function HomePage() {
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((section) => {
         gsap.fromTo(
           section,
-          { opacity: 0.25, y: 26 },
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
+            duration: 0.85,
             ease: 'power2.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: section,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        )
+      })
+
+      gsap.utils.toArray<HTMLElement>('.reveal-image').forEach((imgBox) => {
+        gsap.fromTo(
+          imgBox,
+          { opacity: 0, scale: 0.97 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: imgBox,
               start: 'top 86%',
               once: true,
             },
@@ -64,12 +85,16 @@ export function HomePage() {
   }, [])
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="royal-silk-backdrop relative min-h-screen">
       <PageMeta
         title="NK Spices — Where Quality Matters | Authentic Indian Masalas"
         description="NK Spices — Bringing the richness of authentic Indian flavours to every kitchen. Explore traditional spice blends, pure ground powders, and our interactive digital catalogue."
       />
-      <HeroSection featuredProducts={featuredProducts} />
+
+      {/* Persistent Fixed Left & Right Botanical Ornamental SVG Layers */}
+      <SideOrnamentalFrame />
+
+      <HeroSection />
       <BrandIntroSection />
       <FeaturedProductsSection products={featuredProducts} loading={loading} />
       <BrandStorySection />

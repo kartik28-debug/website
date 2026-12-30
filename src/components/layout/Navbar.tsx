@@ -39,13 +39,13 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         showSolid
-          ? 'bg-[#140820]/95 backdrop-blur-md border-b border-[#D4AF37]/20 shadow-[0_12px_40px_-15px_rgba(0,0,0,0.85)]'
-          : 'bg-gradient-to-b from-[#140820]/75 via-[#140820]/30 to-transparent border-b border-transparent'
+          ? 'bg-[#140820]/96 backdrop-blur-md border-b border-[#D4AF37]/38 shadow-[0_12px_40px_-15px_rgba(0,0,0,0.85)]'
+          : 'bg-gradient-to-b from-[#140820]/90 via-[#140820]/70 to-[#140820]/45 backdrop-blur-xs border-b border-[#D4AF37]/30'
       }`}
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <Link
           to="/"
@@ -55,7 +55,7 @@ export function Navbar() {
           <img
             src="/images/nk-logo.png"
             alt="NK Spices Logo"
-            className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11"
           />
           <div className="hidden sm:flex flex-col">
             <span className="font-serif text-xl font-semibold tracking-wider text-[#FFF8EA]">
@@ -98,7 +98,7 @@ export function Navbar() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open shopping cart with ${totalCount} items`}
-            className="relative inline-flex items-center gap-2 rounded border border-[#D4AF37]/35 bg-[#210D35]/70 px-3.5 py-2 text-xs font-medium tracking-wider uppercase text-[#FFF8EA] transition-all duration-300 hover:border-[#F0D99A] hover:bg-[#381653]/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            className="relative inline-flex items-center gap-2 rounded-md border border-[#D4AF37]/45 bg-[#140820]/85 px-3.5 py-2 text-xs font-medium tracking-wider uppercase text-[#FFF8EA] transition-all duration-300 hover:border-[#F0D99A] hover:bg-[#210D35] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
             <ShoppingBag className="h-4 w-4 text-[#F0D99A]" />
             <span className="hidden sm:inline">Cart</span>

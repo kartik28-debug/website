@@ -6,8 +6,34 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-[#D4AF37]/20 bg-[#0c0414] text-[#FFF8EA]">
+    <footer className="relative z-20 overflow-hidden border-t border-[#D4AF37]/25 bg-[#0c0414] text-[#FFF8EA]">
       <div className="hairline-gold-rule" />
+
+      {/* Subtle Corner Filigree Flourishes */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 120"
+        className="pointer-events-none absolute left-4 top-4 hidden h-16 w-16 opacity-35 sm:block"
+      >
+        <path
+          d="M6 6 L64 6 M6 6 L6 64 M6 6 C22 6, 26 20, 14 26 C6 30, 4 18, 12 16"
+          fill="none"
+          stroke="#D4AF37"
+          strokeWidth="1.2"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 120"
+        className="pointer-events-none absolute right-4 top-4 hidden h-16 w-16 -scale-x-100 opacity-35 sm:block"
+      >
+        <path
+          d="M6 6 L64 6 M6 6 L6 64 M6 6 C22 6, 26 20, 14 26 C6 30, 4 18, 12 16"
+          fill="none"
+          stroke="#D4AF37"
+          strokeWidth="1.2"
+        />
+      </svg>
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
@@ -112,13 +138,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-[#D4AF37]/15 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FFF8EA]/55">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/15 pt-8 text-xs text-[#FFF8EA]/55 sm:flex-row">
           <p>&copy; {year} NK Spices. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/catalogue" className="hover:text-[#F0D99A] transition-colors">
+            <Link to="/catalogue" className="transition-colors hover:text-[#F0D99A]">
               Official Catalogue
             </Link>
-            <Link to="/admin/login" className="hover:text-[#F0D99A] transition-colors">
+            <Link to="/admin/login" className="transition-colors hover:text-[#F0D99A]">
               Admin Portal
             </Link>
           </div>
